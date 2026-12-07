@@ -1,0 +1,79 @@
+{
+  "format": "nodebridge.graph",
+  "format_version": 1,
+  "root": "Surface",
+  "source": {
+    "application": "Blender 5.4.0"
+  },
+  "trees": [
+    {
+      "name": "Surface",
+      "kind": "shader",
+      "interface": [
+        {
+          "identifier": "Socket_1",
+          "name": "Shader",
+          "in_out": "OUTPUT",
+          "type": "shader"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "OpenPBR",
+          "type": "ShaderNodeBsdfOpenPBR",
+          "inputs": [
+            {
+              "identifier": "Base Color",
+              "name": "Base Color",
+              "type": "color"
+            },
+            {
+              "identifier": "Base Metalness",
+              "name": "Base Metalness",
+              "type": "float"
+            },
+            {
+              "identifier": "Weight",
+              "name": "Weight",
+              "type": "float"
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "BSDF",
+              "name": "BSDF",
+              "type": "shader"
+            }
+          ]
+        },
+        {
+          "id": "Group Output",
+          "type": "NodeGroupOutput",
+          "inputs": [
+            {
+              "identifier": "Socket_1",
+              "name": "Shader",
+              "type": "shader"
+            }
+          ],
+          "outputs": [],
+          "parameters": {
+            "is_active_output": true
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": [
+            "OpenPBR",
+            "BSDF"
+          ],
+          "to": [
+            "Group Output",
+            "Socket_1"
+          ]
+        }
+      ]
+    }
+  ]
+}

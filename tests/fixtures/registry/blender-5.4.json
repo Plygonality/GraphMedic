@@ -1,0 +1,302 @@
+{
+  "format": "blender.geometry_nodes.capture",
+  "format_version": 1,
+  "application": {
+    "name": "Blender",
+    "version": "5.4.0",
+    "verified": false
+  },
+  "root": "Main",
+  "trees": [
+    {
+      "name": "Main",
+      "bl_idname": "GeometryNodeTree",
+      "kind": "geometry",
+      "is_group": false,
+      "interface": [
+        {
+          "identifier": "Socket_0",
+          "name": "Geometry",
+          "in_out": "INPUT",
+          "socket_type": "NodeSocketGeometry",
+          "type": "NodeSocketGeometry"
+        },
+        {
+          "identifier": "Socket_1",
+          "name": "Geometry",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketGeometry",
+          "type": "NodeSocketGeometry"
+        },
+        {
+          "identifier": "Socket_2",
+          "name": "Mesh",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketGeometry",
+          "type": "NodeSocketGeometry"
+        },
+        {
+          "identifier": "Socket_3",
+          "name": "Names",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketString",
+          "type": "NodeSocketString"
+        },
+        {
+          "identifier": "Socket_4",
+          "name": "Stroke",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketColor",
+          "type": "NodeSocketColor"
+        },
+        {
+          "identifier": "Socket_5",
+          "name": "Grid",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketFloat",
+          "type": "NodeSocketFloat"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "Group Input",
+          "name": "Group Input",
+          "type": "NodeGroupInput",
+          "inputs": [],
+          "outputs": [
+            {
+              "identifier": "Socket_0",
+              "name": "Geometry",
+              "type": "GEOMETRY",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Group Output",
+          "name": "Group Output",
+          "type": "NodeGroupOutput",
+          "inputs": [
+            {
+              "identifier": "Socket_1",
+              "name": "Geometry",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_2",
+              "name": "Mesh",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_3",
+              "name": "Names",
+              "type": "STRING",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_4",
+              "name": "Stroke",
+              "type": "RGBA",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_5",
+              "name": "Grid",
+              "type": "VALUE",
+              "enabled": true
+            }
+          ],
+          "outputs": [],
+          "parameters": {
+            "is_active_output": true
+          }
+        },
+        {
+          "id": "Delaunay",
+          "name": "Delaunay",
+          "type": "GeometryNodeDelaunayTriangulation",
+          "inputs": [
+            {
+              "identifier": "Geometry",
+              "name": "Geometry",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Mode",
+              "name": "Mode",
+              "type": "MENU",
+              "enabled": true
+            },
+            {
+              "identifier": "Type",
+              "name": "Type",
+              "type": "MENU",
+              "enabled": true
+            },
+            {
+              "identifier": "Fill Rule",
+              "name": "Fill Rule",
+              "type": "MENU",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Mesh",
+              "name": "Mesh",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Intersection Points",
+              "name": "Intersection Points",
+              "type": "BOOLEAN",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Bone Names",
+          "name": "Bone Names",
+          "type": "GeometryNodeGetBoneNames",
+          "inputs": [
+            {
+              "identifier": "Armature",
+              "name": "Armature",
+              "type": "OBJECT",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Names",
+              "name": "Names",
+              "type": "STRING",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "GP Material",
+          "name": "GP Material",
+          "type": "GeometryNodeGreasePencilMaterialInfo",
+          "inputs": [
+            {
+              "identifier": "Material",
+              "name": "Material",
+              "type": "MATERIAL",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Stroke Base Color",
+              "name": "Stroke Base Color",
+              "type": "RGBA",
+              "enabled": true
+            },
+            {
+              "identifier": "Fill Holdout",
+              "name": "Fill Holdout",
+              "type": "BOOLEAN",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Deactivate",
+          "name": "Deactivate",
+          "type": "GeometryNodeGridDeactivateVoxels",
+          "inputs": [
+            {
+              "identifier": "Grid",
+              "name": "Grid",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Selection",
+              "name": "Selection",
+              "type": "BOOLEAN",
+              "enabled": true,
+              "default": true
+            },
+            {
+              "identifier": "Set Background Value",
+              "name": "Set Background Value",
+              "type": "BOOLEAN",
+              "enabled": true,
+              "default": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Grid",
+              "name": "Grid",
+              "type": "VALUE",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        }
+      ],
+      "links": [
+        {
+          "from_node": "Group Input",
+          "from_socket": "Socket_0",
+          "to_node": "Group Output",
+          "to_socket": "Socket_1",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Group Input",
+          "from_socket": "Socket_0",
+          "to_node": "Delaunay",
+          "to_socket": "Geometry",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Delaunay",
+          "from_socket": "Mesh",
+          "to_node": "Group Output",
+          "to_socket": "Socket_2",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Bone Names",
+          "from_socket": "Names",
+          "to_node": "Group Output",
+          "to_socket": "Socket_3",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "GP Material",
+          "from_socket": "Stroke Base Color",
+          "to_node": "Group Output",
+          "to_socket": "Socket_4",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Deactivate",
+          "from_socket": "Grid",
+          "to_node": "Group Output",
+          "to_socket": "Socket_5",
+          "muted": false,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

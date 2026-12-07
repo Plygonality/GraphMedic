@@ -1,6 +1,6 @@
 # Supported schema and node matrix
 
-One page for GraphMedic 0.1. A check runs only when the cell says it does. “Structural” means the rule uses ids, links, and interface records and does not need the 4.5.14 catalog.
+One page for GraphMedic 0.2. A check runs only when the cell says it does. “Structural” means the rule uses ids, links, and interface records and does not need the 4.5.14 catalog. Node recognition is separate from those catalog rules and is described below.
 
 ## Formats
 
@@ -18,6 +18,18 @@ One page for GraphMedic 0.1. A check runs only when the cell says it does. “St
 | JSON with no `format` | refused, exit 3 | — | — |
 
 NodeBridge edges use `{from: [node, socket], to: [node, socket]}`. `valid` is written only when false, so an omitted flag is true. Capture files leave an omitted `valid` as unknown.
+
+## Node recognition, 5.3 and 5.4
+
+`src/graphmedic/data/node-registry.json` is separate from the 4.5.14 catalog. Lint still runs the catalog rules only when the version is exactly 4.5.14. For any Blender version it also classifies node ids that are in the registry:
+
+| Version | What is recognised |
+| --- | --- |
+| 5.3 and later patch releases | Nodes whose `introduced` is 5.3 or earlier, and sockets whose `since` is 5.3 or earlier. |
+| 5.4, still alpha on `main` | The same released nodes, plus entries with `status: experimental` and `expected: [5, 4]`. Those are listed as experimental. They are not unknown, and they are not treated as released. |
+| Older than a node’s `introduced` | That id is `unknown_nodes` on the lint result. It is not a rule finding. |
+
+Ids the registry does not contain are omitted. Group Input, for example, is not reported. Bone Info `Parent Name` is not an entry. A 5.3 graph that carries that socket is listed under `unknown_sockets`.
 
 ## Nodes with verified 4.5.14 behaviour
 

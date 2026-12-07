@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "graphmedic"
-version = "0.1.0"
+version = "0.2.0"
 description = "Static diagnostics for procedural node graphs. Finds definite defects and separates them from heuristic warnings before a DCC cook."
 readme = "README.md"
 requires-python = ">=3.11"

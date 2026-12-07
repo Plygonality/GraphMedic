@@ -1,0 +1,661 @@
+{
+  "format": "blender.geometry_nodes.capture",
+  "format_version": 1,
+  "application": {
+    "name": "Blender",
+    "version": "5.3.0",
+    "verified": false
+  },
+  "root": "Main",
+  "trees": [
+    {
+      "name": "Main",
+      "bl_idname": "GeometryNodeTree",
+      "kind": "geometry",
+      "is_group": false,
+      "interface": [
+        {
+          "identifier": "Socket_0",
+          "name": "Geometry",
+          "in_out": "INPUT",
+          "socket_type": "NodeSocketGeometry",
+          "type": "NodeSocketGeometry"
+        },
+        {
+          "identifier": "Socket_1",
+          "name": "Geometry",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketGeometry",
+          "type": "NodeSocketGeometry"
+        },
+        {
+          "identifier": "Socket_2",
+          "name": "Curves",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketGeometry",
+          "type": "NodeSocketGeometry"
+        },
+        {
+          "identifier": "Socket_3",
+          "name": "Points",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketGeometry",
+          "type": "NodeSocketGeometry"
+        },
+        {
+          "identifier": "Socket_4",
+          "name": "Typed",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketGeometry",
+          "type": "NodeSocketGeometry"
+        },
+        {
+          "identifier": "Socket_5",
+          "name": "Names",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketString",
+          "type": "NodeSocketString"
+        },
+        {
+          "identifier": "Socket_6",
+          "name": "Envelope",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketFloat",
+          "type": "NodeSocketFloat"
+        },
+        {
+          "identifier": "Socket_7",
+          "name": "Solution",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketFloat",
+          "type": "NodeSocketFloat"
+        },
+        {
+          "identifier": "Socket_8",
+          "name": "List",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketFloat",
+          "type": "NodeSocketFloat"
+        },
+        {
+          "identifier": "Socket_9",
+          "name": "Grid",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketFloat",
+          "type": "NodeSocketFloat"
+        },
+        {
+          "identifier": "Socket_10",
+          "name": "Boolean Grid",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketFloat",
+          "type": "NodeSocketFloat"
+        },
+        {
+          "identifier": "Socket_11",
+          "name": "Raster",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketFloat",
+          "type": "NodeSocketFloat"
+        },
+        {
+          "identifier": "Socket_12",
+          "name": "Materials",
+          "in_out": "OUTPUT",
+          "socket_type": "NodeSocketMaterial",
+          "type": "NodeSocketMaterial"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "Group Input",
+          "name": "Group Input",
+          "type": "NodeGroupInput",
+          "inputs": [],
+          "outputs": [
+            {
+              "identifier": "Socket_0",
+              "name": "Geometry",
+              "type": "GEOMETRY",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Group Output",
+          "name": "Group Output",
+          "type": "NodeGroupOutput",
+          "inputs": [
+            {
+              "identifier": "Socket_1",
+              "name": "Geometry",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_2",
+              "name": "Curves",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_3",
+              "name": "Points",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_4",
+              "name": "Typed",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_5",
+              "name": "Names",
+              "type": "STRING",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_6",
+              "name": "Envelope",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_7",
+              "name": "Solution",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_8",
+              "name": "List",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_9",
+              "name": "Grid",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_10",
+              "name": "Boolean Grid",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_11",
+              "name": "Raster",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Socket_12",
+              "name": "Materials",
+              "type": "MATERIAL",
+              "enabled": true
+            }
+          ],
+          "outputs": [],
+          "parameters": {
+            "is_active_output": true
+          }
+        },
+        {
+          "id": "Construct Curves",
+          "name": "Construct Curves",
+          "type": "GeometryNodeConstructCurves",
+          "inputs": [
+            {
+              "identifier": "Positions",
+              "name": "Positions",
+              "type": "VECTOR",
+              "enabled": true
+            },
+            {
+              "identifier": "Curve Offsets",
+              "name": "Curve Offsets",
+              "type": "INT",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Curves",
+              "name": "Curves",
+              "type": "GEOMETRY",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Import SPZ",
+          "name": "Import SPZ",
+          "type": "GeometryNodeImportSPZ",
+          "inputs": [
+            {
+              "identifier": "Path",
+              "name": "Path",
+              "type": "STRING",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Points",
+              "name": "Points",
+              "type": "GEOMETRY",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Set Type",
+          "name": "Set Type",
+          "type": "GeometryNodePointsSetType",
+          "inputs": [
+            {
+              "identifier": "Points",
+              "name": "Points",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Type",
+              "name": "Type",
+              "type": "MENU",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Points",
+              "name": "Points",
+              "type": "GEOMETRY",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Grid Names",
+          "name": "Grid Names",
+          "type": "GeometryNodeGetGridNames",
+          "inputs": [
+            {
+              "identifier": "Volume",
+              "name": "Volume",
+              "type": "GEOMETRY",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Names",
+              "name": "Names",
+              "type": "STRING",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Bone Info",
+          "name": "Bone Info",
+          "type": "GeometryNodeBoneInfo",
+          "inputs": [
+            {
+              "identifier": "Armature",
+              "name": "Armature",
+              "type": "OBJECT",
+              "enabled": true
+            },
+            {
+              "identifier": "Bone Name",
+              "name": "Bone Name",
+              "type": "STRING",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Pose",
+              "name": "Pose",
+              "type": "MATRIX",
+              "enabled": true
+            },
+            {
+              "identifier": "Envelope Distance",
+              "name": "Envelope Distance",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Radius Head",
+              "name": "Radius Head",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Radius Tail",
+              "name": "Radius Tail",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Exists",
+              "name": "Exists",
+              "type": "BOOLEAN",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Poisson",
+          "name": "Poisson",
+          "type": "GeometryNodeGridSolvePoisson",
+          "inputs": [
+            {
+              "identifier": "Grid",
+              "name": "Grid",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Threshold Mode",
+              "name": "Threshold Mode",
+              "type": "MENU",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Solution",
+              "name": "Solution",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Success",
+              "name": "Success",
+              "type": "BOOLEAN",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Combine List",
+          "name": "Combine List",
+          "type": "GeometryNodeCombineList",
+          "inputs": [],
+          "outputs": [
+            {
+              "identifier": "List",
+              "name": "List",
+              "type": "VALUE",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Deactivate",
+          "name": "Deactivate",
+          "type": "GeometryNodeGridDeactivateVoxels",
+          "inputs": [
+            {
+              "identifier": "Grid",
+              "name": "Grid",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Selection",
+              "name": "Selection",
+              "type": "BOOLEAN",
+              "enabled": true,
+              "default": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Grid",
+              "name": "Grid",
+              "type": "VALUE",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Topology",
+          "name": "Topology",
+          "type": "GeometryNodeGridTopologyBoolean",
+          "inputs": [
+            {
+              "identifier": "Operation",
+              "name": "Operation",
+              "type": "MENU",
+              "enabled": true
+            },
+            {
+              "identifier": "Grid 1",
+              "name": "Grid 1",
+              "type": "VALUE",
+              "enabled": true
+            },
+            {
+              "identifier": "Grid 2",
+              "name": "Grid 2",
+              "type": "VALUE",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Grid",
+              "name": "Grid",
+              "type": "VALUE",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Rasterize",
+          "name": "Rasterize",
+          "type": "GeometryNodeRasterizePoints",
+          "inputs": [
+            {
+              "identifier": "Points",
+              "name": "Points",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Kernel Type",
+              "name": "Kernel Type",
+              "type": "MENU",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Density",
+              "name": "Density",
+              "type": "VALUE",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "Materials",
+          "name": "Materials",
+          "type": "GeometryNodeGeometryMaterials",
+          "inputs": [
+            {
+              "identifier": "Geometry",
+              "name": "Geometry",
+              "type": "GEOMETRY",
+              "enabled": true
+            },
+            {
+              "identifier": "Component Type",
+              "name": "Component Type",
+              "type": "MENU",
+              "enabled": true
+            }
+          ],
+          "outputs": [
+            {
+              "identifier": "Materials",
+              "name": "Materials",
+              "type": "MATERIAL",
+              "enabled": true
+            }
+          ],
+          "parameters": {}
+        }
+      ],
+      "links": [
+        {
+          "from_node": "Group Input",
+          "from_socket": "Socket_0",
+          "to_node": "Group Output",
+          "to_socket": "Socket_1",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Construct Curves",
+          "from_socket": "Curves",
+          "to_node": "Group Output",
+          "to_socket": "Socket_2",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Import SPZ",
+          "from_socket": "Points",
+          "to_node": "Group Output",
+          "to_socket": "Socket_3",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Group Input",
+          "from_socket": "Socket_0",
+          "to_node": "Set Type",
+          "to_socket": "Points",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Set Type",
+          "from_socket": "Points",
+          "to_node": "Group Output",
+          "to_socket": "Socket_4",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Group Input",
+          "from_socket": "Socket_0",
+          "to_node": "Grid Names",
+          "to_socket": "Volume",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Grid Names",
+          "from_socket": "Names",
+          "to_node": "Group Output",
+          "to_socket": "Socket_5",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Bone Info",
+          "from_socket": "Envelope Distance",
+          "to_node": "Group Output",
+          "to_socket": "Socket_6",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Poisson",
+          "from_socket": "Solution",
+          "to_node": "Group Output",
+          "to_socket": "Socket_7",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Combine List",
+          "from_socket": "List",
+          "to_node": "Group Output",
+          "to_socket": "Socket_8",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Deactivate",
+          "from_socket": "Grid",
+          "to_node": "Group Output",
+          "to_socket": "Socket_9",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Topology",
+          "from_socket": "Grid",
+          "to_node": "Group Output",
+          "to_socket": "Socket_10",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Group Input",
+          "from_socket": "Socket_0",
+          "to_node": "Rasterize",
+          "to_socket": "Points",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Rasterize",
+          "from_socket": "Density",
+          "to_node": "Group Output",
+          "to_socket": "Socket_11",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Group Input",
+          "from_socket": "Socket_0",
+          "to_node": "Materials",
+          "to_socket": "Geometry",
+          "muted": false,
+          "valid": true
+        },
+        {
+          "from_node": "Materials",
+          "from_socket": "Materials",
+          "to_node": "Group Output",
+          "to_socket": "Socket_12",
+          "muted": false,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

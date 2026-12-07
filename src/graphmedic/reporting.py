@@ -46,6 +46,15 @@ def render_text(report: dict[str, Any]) -> str:
                 lines.append(f"    at {where}")
             lines.append(f"    why: {finding['why']}")
             lines.append(f"    fix: {finding['fix']}")
+        recognition = item.get("recognition") or {}
+        if recognition.get("experimental_nodes"):
+            lines.append("  Experimental nodes: " + ", ".join(recognition["experimental_nodes"]))
+        if recognition.get("unknown_nodes"):
+            lines.append("  Unknown for this version: " + ", ".join(recognition["unknown_nodes"]))
+        for socket in recognition.get("unknown_sockets") or []:
+            lines.append(
+                f"  Unknown socket for this version: {socket['node_type']} {socket['socket']}"
+            )
         if item.get("suppressed"):
             lines.append(f"  Suppressed: {len(item['suppressed'])}")
             for finding in item["suppressed"]:
