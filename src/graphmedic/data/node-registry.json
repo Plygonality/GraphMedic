@@ -1,0 +1,2520 @@
+{
+  "host": "blender",
+  "description": "Node ids and sockets for Blender 5.3 and for nodes still on main. Catalog behaviour stays on the 4.5.14 probe.",
+  "nodes": [
+    {
+      "id": "GeometryNodeCombineList",
+      "name": "Combine List",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "partial",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "List",
+          "direction": "output",
+          "data_type": "dynamic",
+          "structure": "list"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_combine_list.cc"
+      ],
+      "notes": "Inputs are one socket per stored item, plus an extend socket. Only the List output is fixed in the declare."
+    },
+    {
+      "id": "GeometryNodeConstructCurves",
+      "name": "Construct Curves",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Curves",
+          "direction": "output",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Positions",
+          "direction": "input",
+          "data_type": "vector",
+          "structure": "list"
+        },
+        {
+          "name": "Curve Offsets",
+          "direction": "input",
+          "data_type": "int",
+          "structure": "list"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_construct_curves.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeGeometryMaterials",
+      "name": "Geometry Materials",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Geometry",
+          "direction": "input",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Component Type",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Materials",
+          "direction": "output",
+          "data_type": "material",
+          "structure": "list"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_geometry_materials.cc"
+      ],
+      "notes": "Component Type keeps Mesh, Point Cloud, Curve, and Grease Pencil from rna_enum_geometry_component_type_items. The item tokens are not copied here."
+    },
+    {
+      "id": "GeometryNodeGetGridNames",
+      "name": "Get Grid Names",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Volume",
+          "direction": "input",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Names",
+          "direction": "output",
+          "data_type": "string",
+          "structure": "list"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_get_grid_names.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeGreasePencilColor",
+      "name": "Grease Pencil Color",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Point",
+          "direction": "output",
+          "data_type": "color",
+          "structure": "field"
+        },
+        {
+          "name": "Fill",
+          "direction": "output",
+          "data_type": "color",
+          "structure": "field"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_grease_pencil_color.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeGreasePencilDrawTime",
+      "name": "Grease Pencil Draw Time",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Creation Time",
+          "direction": "output",
+          "data_type": "float",
+          "structure": "field"
+        },
+        {
+          "name": "Delta Time",
+          "direction": "output",
+          "data_type": "float",
+          "structure": "field"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_grease_pencil_draw_time.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeGreasePencilFillID",
+      "name": "Grease Pencil Fill ID",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Fill ID",
+          "direction": "output",
+          "data_type": "int",
+          "structure": "field"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_grease_pencil_fill_id.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeGreasePencilOpacity",
+      "name": "Grease Pencil Opacity",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Point",
+          "direction": "output",
+          "data_type": "float",
+          "structure": "field"
+        },
+        {
+          "name": "Fill",
+          "direction": "output",
+          "data_type": "float",
+          "structure": "field"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_grease_pencil_opacity.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeGreasePencilStrokeSoftness",
+      "name": "Grease Pencil Stroke Softness",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Softness",
+          "direction": "output",
+          "data_type": "float",
+          "structure": "field"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_grease_pencil_stroke_softness.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeGreasePencilStrokeVisibility",
+      "name": "Grease Pencil Stroke Visibility",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Is Hidden",
+          "direction": "output",
+          "data_type": "bool",
+          "structure": "field"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_grease_pencil_stroke_visibility.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeGridDeactivateVoxels",
+      "name": "Deactivate Voxels",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Grid",
+          "direction": "input",
+          "data_type": "dynamic",
+          "structure": "grid"
+        },
+        {
+          "name": "Grid",
+          "direction": "output",
+          "data_type": "dynamic",
+          "structure": "grid"
+        },
+        {
+          "name": "Selection",
+          "direction": "input",
+          "data_type": "bool",
+          "structure": "field"
+        },
+        {
+          "name": "Set Background Value",
+          "direction": "input",
+          "data_type": "bool",
+          "status": "experimental",
+          "expected": [
+            5,
+            4
+          ]
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://developer.blender.org/docs/release_notes/5.4/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_grid_deactivate_voxels.cc",
+        "https://projects.blender.org/blender/blender/src/branch/main/source/blender/nodes/geometry/nodes/node_geo_grid_deactivate_voxels.cc"
+      ],
+      "notes": "The node shipped in 5.3. Set Background Value is on main and is named in the 5.4 geometry notes. 5.4 is still alpha."
+    },
+    {
+      "id": "GeometryNodeGridSolvePoisson",
+      "name": "Grid Solve Poisson",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Solution",
+          "direction": "output",
+          "data_type": "float",
+          "structure": "grid"
+        },
+        {
+          "name": "Success",
+          "direction": "output",
+          "data_type": "bool"
+        },
+        {
+          "name": "Iterations",
+          "direction": "output",
+          "data_type": "int"
+        },
+        {
+          "name": "Absolute Error",
+          "direction": "output",
+          "data_type": "float"
+        },
+        {
+          "name": "Relative Error",
+          "direction": "output",
+          "data_type": "float"
+        },
+        {
+          "name": "Grid",
+          "direction": "input",
+          "data_type": "float",
+          "structure": "grid"
+        },
+        {
+          "name": "Max Iterations",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Error Threshold",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Threshold Mode",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Boundary",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Boundary Value",
+          "direction": "input",
+          "data_type": "float",
+          "structure": "field"
+        },
+        {
+          "name": "Boundary Gradient",
+          "direction": "input",
+          "data_type": "vector",
+          "structure": "field"
+        },
+        {
+          "name": "Boundary Factor",
+          "direction": "input",
+          "data_type": "float",
+          "structure": "field"
+        },
+        {
+          "name": "Debug Boundary Value",
+          "direction": "output",
+          "data_type": "float",
+          "structure": "grid"
+        },
+        {
+          "name": "Debug Boundary Gradient",
+          "direction": "output",
+          "data_type": "vector",
+          "structure": "grid"
+        },
+        {
+          "name": "Debug Boundary Factor",
+          "direction": "output",
+          "data_type": "float",
+          "structure": "grid"
+        }
+      ],
+      "menus": [
+        {
+          "socket": "Threshold Mode",
+          "token": "RELATIVE",
+          "label": "Relative"
+        },
+        {
+          "socket": "Threshold Mode",
+          "token": "ABSOLUTE",
+          "label": "Absolute"
+        },
+        {
+          "socket": "Boundary",
+          "token": "FIXED",
+          "label": "Fixed"
+        },
+        {
+          "socket": "Boundary",
+          "token": "GRADIENT",
+          "label": "Gradient"
+        },
+        {
+          "socket": "Boundary",
+          "token": "MIXED",
+          "label": "Mixed"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_grid_solve_poisson.cc"
+      ],
+      "notes": "The 5.3 geometry notes call this node Poisson Solver. The node ui_name is Grid Solve Poisson."
+    },
+    {
+      "id": "GeometryNodeGridTopologyBoolean",
+      "name": "Grid Topology Boolean",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Operation",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Grid 1",
+          "direction": "input",
+          "data_type": "dynamic",
+          "structure": "grid"
+        },
+        {
+          "name": "Grid",
+          "direction": "output",
+          "data_type": "dynamic",
+          "structure": "grid"
+        },
+        {
+          "name": "Grid 2",
+          "direction": "input",
+          "data_type": "dynamic",
+          "structure": "grid"
+        }
+      ],
+      "menus": [
+        {
+          "socket": "Operation",
+          "token": "INTERSECT",
+          "label": "Intersect"
+        },
+        {
+          "socket": "Operation",
+          "token": "UNION",
+          "label": "Union"
+        },
+        {
+          "socket": "Operation",
+          "token": "DIFFERENCE",
+          "label": "Difference"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_grid_topology_boolean.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeImportSPZ",
+      "name": "Import SPZ",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Path",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Points",
+          "direction": "output",
+          "data_type": "geometry"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_import_spz.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeNURBSOrder",
+      "name": "NURBS Order",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Order",
+          "direction": "output",
+          "data_type": "int",
+          "structure": "field"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_nurbs_order.cc"
+      ],
+      "notes": "The 5.3 notes describe NURBS input nodes matching Set NURBS Order and Set NURBS Weight. This is the order input."
+    },
+    {
+      "id": "GeometryNodeNURBSWeight",
+      "name": "NURBS Weight",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Weight",
+          "direction": "output",
+          "data_type": "float",
+          "structure": "field"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_nurbs_weight.cc"
+      ]
+    },
+    {
+      "id": "GeometryNodeRasterizePoints",
+      "name": "Rasterize Points",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "partial",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Points",
+          "direction": "input",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Grid Transform Mode",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Voxel Size",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Matrix",
+          "direction": "input",
+          "data_type": "matrix"
+        },
+        {
+          "name": "Kernel Type",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Position",
+          "direction": "input",
+          "data_type": "vector",
+          "structure": "field"
+        }
+      ],
+      "menus": [
+        {
+          "socket": "Grid Transform Mode",
+          "token": "VOXEL_SIZE",
+          "label": "Voxel Size"
+        },
+        {
+          "socket": "Grid Transform Mode",
+          "token": "MATRIX",
+          "label": "Matrix"
+        },
+        {
+          "socket": "Kernel Type",
+          "token": "CONSTANT",
+          "label": "Constant"
+        },
+        {
+          "socket": "Kernel Type",
+          "token": "LINEAR",
+          "label": "Linear"
+        },
+        {
+          "socket": "Kernel Type",
+          "token": "QUADRATIC",
+          "label": "Quadratic B-Spline"
+        },
+        {
+          "socket": "Kernel Type",
+          "token": "CONSTANT",
+          "label": "Cubic B-Spline"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_rasterize_points.cc"
+      ],
+      "notes": "Further inputs and grid outputs are created from the extend socket. In the 5.3 kernel enum the Cubic B-Spline item uses the token CONSTANT, the same token as Constant."
+    },
+    {
+      "id": "GeometryNodePointsSetType",
+      "name": "Set Point Cloud Type",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Points",
+          "direction": "input",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Points",
+          "direction": "output",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Type",
+          "direction": "input",
+          "data_type": "menu"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_set_points_type.cc"
+      ],
+      "notes": "Type uses rna_enum_pointcloud_type_items. The 5.3 rendering notes name Points and 3D Gaussian Splats. Those enum tokens are not in the node file, so they are not stored."
+    },
+    {
+      "id": "FunctionNodeGetVectorComponent",
+      "name": "Get Vector Component",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "geometry",
+        "shader",
+        "compositor"
+      ],
+      "sockets": [
+        {
+          "name": "Vector",
+          "direction": "input",
+          "data_type": "vector"
+        },
+        {
+          "name": "Index",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Value",
+          "direction": "output",
+          "data_type": "float"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_get_vector_component.cc",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py"
+      ],
+      "notes": "The geometry notes say this node is also supported in shader and compositor nodes."
+    },
+    {
+      "id": "GeometryNodeCurveToMesh",
+      "name": "Curve to Mesh",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Mesh",
+          "direction": "output",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Curve",
+          "direction": "input",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Profile Curve",
+          "direction": "input",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Scale",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Fill Caps",
+          "direction": "input",
+          "data_type": "bool"
+        },
+        {
+          "name": "Miter Scale",
+          "direction": "input",
+          "data_type": "bool",
+          "since": [
+            5,
+            3
+          ]
+        },
+        {
+          "name": "Miter Scale Limit",
+          "direction": "input",
+          "data_type": "float",
+          "since": [
+            5,
+            3
+          ]
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_curve_to_mesh.cc"
+      ],
+      "notes": "Miter Scale is the 5.3 panel toggle. Miter Scale Limit is a float angle. Both are in the 5.3 declare."
+    },
+    {
+      "id": "GeometryNodeRealizeInstances",
+      "name": "Realize Instances",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Geometry",
+          "direction": "input",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Geometry",
+          "direction": "output",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Selection",
+          "direction": "input",
+          "data_type": "bool"
+        },
+        {
+          "name": "Realize All",
+          "direction": "input",
+          "data_type": "bool"
+        },
+        {
+          "name": "Depth",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Preserve Normals",
+          "direction": "input",
+          "data_type": "bool",
+          "since": [
+            5,
+            3
+          ]
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_realize_instances.cc"
+      ],
+      "notes": "Preserve Normals is the 5.3 addition. Geometry, Selection, Realize All, and Depth were already present in the 4.5.14 probe."
+    },
+    {
+      "id": "GeometryNodeImportPLY",
+      "name": "Import PLY",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "changes",
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Path",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Geometry",
+          "direction": "output",
+          "data_type": "geometry",
+          "identifier": "Mesh",
+          "previous_name": "Mesh"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_import_ply.cc"
+      ],
+      "notes": "The 5.3 declare renames the output to Geometry and keeps the identifier Mesh. The identifier is the same socket as the 5.2 name Mesh, so it is not marked as new."
+    },
+    {
+      "id": "GeometryNodeSampleGrid",
+      "name": "Sample Grid",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Grid",
+          "direction": "input",
+          "data_type": "dynamic",
+          "structure": "grid"
+        },
+        {
+          "name": "Position",
+          "direction": "input",
+          "data_type": "vector",
+          "structure": "dynamic"
+        },
+        {
+          "name": "Interpolation",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Value",
+          "direction": "output",
+          "data_type": "dynamic"
+        }
+      ],
+      "menus": [
+        {
+          "socket": "Interpolation",
+          "token": "NEAREST",
+          "label": "Nearest Neighbor"
+        },
+        {
+          "socket": "Interpolation",
+          "token": "TRILINEAR",
+          "label": "Trilinear"
+        },
+        {
+          "socket": "Interpolation",
+          "token": "TRIQUADRATIC",
+          "label": "Triquadratic"
+        },
+        {
+          "socket": "Interpolation",
+          "token": "TRICUBIC",
+          "label": "Tricubic",
+          "since": [
+            5,
+            3
+          ]
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_sample_grid.cc"
+      ],
+      "notes": "TRICUBIC is new in the 5.3 enum. NEAREST, TRILINEAR, and TRIQUADRATIC were already present. The notes describe quadratic and cubic sampling."
+    },
+    {
+      "id": "GeometryNodeBoneInfo",
+      "name": "Bone Info",
+      "category": "geometry",
+      "status": "released",
+      "coverage": "declare",
+      "trees": [
+        "geometry",
+        "compositor"
+      ],
+      "sockets": [
+        {
+          "name": "Pose",
+          "direction": "output",
+          "data_type": "matrix"
+        },
+        {
+          "name": "Local Pose",
+          "direction": "output",
+          "data_type": "matrix"
+        },
+        {
+          "name": "Transform Pose",
+          "direction": "output",
+          "data_type": "matrix"
+        },
+        {
+          "name": "Rest Pose",
+          "direction": "output",
+          "data_type": "matrix"
+        },
+        {
+          "name": "Rest Length",
+          "direction": "output",
+          "data_type": "float"
+        },
+        {
+          "name": "Exists",
+          "direction": "output",
+          "data_type": "bool"
+        },
+        {
+          "name": "Envelope Distance",
+          "direction": "output",
+          "data_type": "float",
+          "since": [
+            5,
+            3
+          ]
+        },
+        {
+          "name": "Radius Head",
+          "direction": "output",
+          "data_type": "float",
+          "since": [
+            5,
+            3
+          ]
+        },
+        {
+          "name": "Radius Tail",
+          "direction": "output",
+          "data_type": "float",
+          "since": [
+            5,
+            3
+          ]
+        },
+        {
+          "name": "Armature",
+          "direction": "input",
+          "data_type": "object"
+        },
+        {
+          "name": "Bone Name",
+          "direction": "input",
+          "data_type": "string"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_bone_info.cc",
+        "https://projects.blender.org/blender/blender/src/branch/main/source/blender/nodes/geometry/nodes/node_geo_bone_info.cc"
+      ],
+      "notes": "Envelope Distance, Radius Head, and Radius Tail are the 5.3 envelope outputs. blender-v5.3-release has no Parent Name output. Parent Name is present on main and is not in the 5.3 release or the 5.4 geometry notes, so it is not registered."
+    },
+    {
+      "id": "ShaderNodeBsdfPrincipled",
+      "name": "Principled BSDF",
+      "category": "shader",
+      "status": "released",
+      "coverage": "changes",
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Transmission Dispersion Scale",
+          "direction": "input",
+          "data_type": "float",
+          "since": [
+            5,
+            3
+          ]
+        },
+        {
+          "name": "Transmission Dispersion Abbe Number",
+          "direction": "input",
+          "data_type": "float",
+          "since": [
+            5,
+            3
+          ]
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/cycles/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/shader/nodes/node_shader_bsdf_principled.cc"
+      ],
+      "notes": "These two inputs are the declare additions named with the 5.3 Cycles notes. Older Principled sockets are not repeated here."
+    },
+    {
+      "id": "ShaderNodeBsdfGlass",
+      "name": "Glass BSDF",
+      "category": "shader",
+      "status": "released",
+      "coverage": "changes",
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Anisotropy",
+          "direction": "input",
+          "data_type": "float",
+          "since": [
+            5,
+            3
+          ]
+        },
+        {
+          "name": "Rotation",
+          "direction": "input",
+          "data_type": "float",
+          "since": [
+            5,
+            3
+          ]
+        },
+        {
+          "name": "Tangent",
+          "direction": "input",
+          "data_type": "vector",
+          "since": [
+            5,
+            3
+          ]
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/cycles/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/shader/nodes/node_shader_bsdf_glass.cc"
+      ],
+      "notes": "The 5.3 Cycles notes add roughness anisotropy to Glass BSDF. The declare adds Anisotropy, Rotation, and Tangent."
+    },
+    {
+      "id": "GeometryNodeIndexSwitch",
+      "name": "Index Switch",
+      "category": "shader",
+      "status": "released",
+      "coverage": "partial",
+      "trees": [
+        "geometry",
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Index",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Output",
+          "direction": "output",
+          "data_type": "dynamic"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_index_switch.cc",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py"
+      ],
+      "notes": "Item inputs are dynamic. The 5.3 rendering notes add Index Switch to shader nodes. It was already a geometry node."
+    },
+    {
+      "id": "GeometryNodeSwitch",
+      "name": "Switch",
+      "category": "shader",
+      "status": "released",
+      "coverage": "availability",
+      "trees": [
+        "geometry",
+        "shader"
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py"
+      ],
+      "notes": "The 5.3 shader add menu lists GeometryNodeSwitch. Socket names are unchanged from the geometry node and are not repeated here."
+    },
+    {
+      "id": "FunctionNodeBooleanMath",
+      "name": "Boolean Math",
+      "category": "shader",
+      "status": "released",
+      "coverage": "availability",
+      "trees": [
+        "geometry",
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Boolean",
+          "direction": "input",
+          "data_type": "bool",
+          "identifier": "Boolean"
+        },
+        {
+          "name": "Boolean",
+          "direction": "input",
+          "data_type": "bool",
+          "identifier": "Boolean_001"
+        },
+        {
+          "name": "Boolean",
+          "direction": "output",
+          "data_type": "bool"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_boolean_math.cc",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py"
+      ],
+      "notes": "The second Boolean input is omitted when the operation is NOT. The 5.3 shader menu adds this node."
+    },
+    {
+      "id": "FunctionNodeIntegerMath",
+      "name": "Integer Math",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "trees": [
+        "geometry",
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Value",
+          "direction": "input",
+          "data_type": "int",
+          "identifier": "Value"
+        },
+        {
+          "name": "Value",
+          "direction": "input",
+          "data_type": "int",
+          "identifier": "Value_001"
+        },
+        {
+          "name": "Value",
+          "direction": "input",
+          "data_type": "int",
+          "identifier": "Value_002"
+        },
+        {
+          "name": "Value",
+          "direction": "output",
+          "data_type": "int"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_integer_math.cc",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py"
+      ],
+      "notes": "Labels depend on the operation. Identifiers stay Value, Value_001, and Value_002. Added to the shader menu in 5.3."
+    },
+    {
+      "id": "GeometryNodeWarning",
+      "name": "Warning",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "trees": [
+        "geometry",
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Show",
+          "direction": "input",
+          "data_type": "bool"
+        },
+        {
+          "name": "Show",
+          "direction": "output",
+          "data_type": "bool"
+        },
+        {
+          "name": "Message",
+          "direction": "input",
+          "data_type": "string"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_warning.cc",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py"
+      ]
+    },
+    {
+      "id": "NodeEnableOutput",
+      "name": "Enable Output",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "trees": [
+        "geometry",
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Enable",
+          "direction": "input",
+          "data_type": "bool",
+          "structure": "single"
+        },
+        {
+          "name": "Value",
+          "direction": "input",
+          "data_type": "dynamic",
+          "structure": "dynamic"
+        },
+        {
+          "name": "Value",
+          "direction": "output",
+          "data_type": "dynamic"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/geometry/nodes/node_geo_enable_output.cc",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py"
+      ]
+    },
+    {
+      "id": "FunctionNodeInputSpecialCharacters",
+      "name": "Special Characters",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Line Break",
+          "direction": "output",
+          "data_type": "string"
+        },
+        {
+          "name": "Tab",
+          "direction": "output",
+          "data_type": "string"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_input_special_characters.cc"
+      ],
+      "notes": "Listed in the 5.3 shader add menu. The rendering notes group these as string nodes."
+    },
+    {
+      "id": "FunctionNodeStringLength",
+      "name": "String Length",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Length",
+          "direction": "output",
+          "data_type": "int"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_string_length.cc"
+      ]
+    },
+    {
+      "id": "FunctionNodeFindInString",
+      "name": "Find in String",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Search",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Mode",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "First Found",
+          "direction": "output",
+          "data_type": "int"
+        },
+        {
+          "name": "Count",
+          "direction": "output",
+          "data_type": "int"
+        }
+      ],
+      "menus": [
+        {
+          "socket": "Mode",
+          "token": "FROM_START",
+          "label": "From Start"
+        },
+        {
+          "socket": "Mode",
+          "token": "FROM_END",
+          "label": "From End"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_find_in_string.cc"
+      ]
+    },
+    {
+      "id": "FunctionNodeValueToString",
+      "name": "Value to String",
+      "category": "shader",
+      "status": "released",
+      "coverage": "partial",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Value",
+          "direction": "input",
+          "data_type": "dynamic"
+        },
+        {
+          "name": "Decimals",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Base",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Padding",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "String",
+          "direction": "output",
+          "data_type": "string"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_value_to_string.cc"
+      ],
+      "notes": "The node property data_type is FLOAT or INT. It is not a socket."
+    },
+    {
+      "id": "FunctionNodeFormatString",
+      "name": "Format String",
+      "category": "shader",
+      "status": "released",
+      "coverage": "partial",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Format",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "String",
+          "direction": "output",
+          "data_type": "string"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_format_string.cc"
+      ],
+      "notes": "Further inputs are created for format fields. Only Format and String are registered."
+    },
+    {
+      "id": "FunctionNodeReplaceString",
+      "name": "Replace String",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "String",
+          "direction": "output",
+          "data_type": "string"
+        },
+        {
+          "name": "Find",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Replace",
+          "direction": "input",
+          "data_type": "string"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_replace_string.cc"
+      ]
+    },
+    {
+      "id": "FunctionNodeStringToValue",
+      "name": "String to Value",
+      "category": "shader",
+      "status": "released",
+      "coverage": "partial",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Base",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Value",
+          "direction": "output",
+          "data_type": "dynamic"
+        },
+        {
+          "name": "Length",
+          "direction": "output",
+          "data_type": "int"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_string_to_value.cc"
+      ],
+      "notes": "The node property data_type is FLOAT or INT. It is not a socket."
+    },
+    {
+      "id": "FunctionNodeSliceString",
+      "name": "Slice String",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "String",
+          "direction": "output",
+          "data_type": "string"
+        },
+        {
+          "name": "Position",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Length",
+          "direction": "input",
+          "data_type": "int"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_slice_string.cc"
+      ]
+    },
+    {
+      "id": "FunctionNodeReverseString",
+      "name": "Reverse String",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "String",
+          "direction": "output",
+          "data_type": "string"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_reverse_string.cc"
+      ]
+    },
+    {
+      "id": "FunctionNodeSetStringCase",
+      "name": "Set String Case",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "String",
+          "direction": "output",
+          "data_type": "string"
+        },
+        {
+          "name": "Case",
+          "direction": "input",
+          "data_type": "menu"
+        }
+      ],
+      "menus": [
+        {
+          "socket": "Case",
+          "token": "UPPERCASE",
+          "label": "Uppercase"
+        },
+        {
+          "socket": "Case",
+          "token": "LOWERCASE",
+          "label": "Lowercase"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_set_string_case.cc"
+      ]
+    },
+    {
+      "id": "FunctionNodeTrimString",
+      "name": "Trim String",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "String",
+          "direction": "output",
+          "data_type": "string"
+        },
+        {
+          "name": "Characters",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Whitespace",
+          "direction": "input",
+          "data_type": "bool"
+        },
+        {
+          "name": "Start",
+          "direction": "input",
+          "data_type": "bool"
+        },
+        {
+          "name": "End",
+          "direction": "input",
+          "data_type": "bool"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_trim_string.cc"
+      ]
+    },
+    {
+      "id": "FunctionNodeInputString",
+      "name": "String",
+      "category": "shader",
+      "status": "released",
+      "coverage": "availability",
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "output",
+          "data_type": "string"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_input_string.cc"
+      ],
+      "notes": "Added to the shader constant menu in 5.3. Geometry Nodes already used this node. The id is not given an introduced version, so a 4.5 graph that uses it stays known."
+    },
+    {
+      "id": "FunctionNodeMatchString",
+      "name": "Match String",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "String",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Operation",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Key",
+          "direction": "input",
+          "data_type": "string"
+        },
+        {
+          "name": "Result",
+          "direction": "output",
+          "data_type": "bool"
+        }
+      ],
+      "menus": [
+        {
+          "socket": "Operation",
+          "token": "STARTS_WITH",
+          "label": "Starts With"
+        },
+        {
+          "socket": "Operation",
+          "token": "ENDS_WITH",
+          "label": "Ends With"
+        },
+        {
+          "socket": "Operation",
+          "token": "CONTAINS",
+          "label": "Contains"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/rendering/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/scripts/startup/bl_ui/node_add_menu_shader.py",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/function/nodes/node_fn_match_string.cc"
+      ]
+    },
+    {
+      "id": "ShaderNodeLightAccumulation",
+      "name": "Light Accumulation",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Diffuse Light",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Diffuse Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Glossy Light",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Glossy Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Transmission Light",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Transmission Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Weight",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "LightIndex",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Shader",
+          "direction": "output",
+          "data_type": "shader"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/eevee/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/shader/nodes/node_shader_light_accumulation.cc"
+      ]
+    },
+    {
+      "id": "ShaderNodeLightInfo",
+      "name": "Light Info",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "LightIndex",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Color",
+          "direction": "output",
+          "data_type": "color"
+        },
+        {
+          "name": "Power",
+          "direction": "output",
+          "data_type": "float"
+        },
+        {
+          "name": "Position",
+          "direction": "output",
+          "data_type": "vector"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/eevee/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/shader/nodes/node_shader_light_info.cc"
+      ]
+    },
+    {
+      "id": "ShaderNodeLightEvaluation",
+      "name": "Light Evaluation",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Position",
+          "direction": "input",
+          "data_type": "vector"
+        },
+        {
+          "name": "Normal",
+          "direction": "input",
+          "data_type": "vector"
+        },
+        {
+          "name": "Roughness",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "LightIndex",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Factor",
+          "direction": "output",
+          "data_type": "float"
+        },
+        {
+          "name": "Mask",
+          "direction": "output",
+          "data_type": "float"
+        },
+        {
+          "name": "Direction",
+          "direction": "output",
+          "data_type": "vector"
+        },
+        {
+          "name": "Distance",
+          "direction": "output",
+          "data_type": "float"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/eevee/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/shader/nodes/node_shader_light_evaluation.cc"
+      ]
+    },
+    {
+      "id": "ShaderNodeShadowRaycast",
+      "name": "Shadow Raycast",
+      "category": "shader",
+      "status": "released",
+      "coverage": "declare",
+      "introduced": [
+        5,
+        3
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Position",
+          "direction": "input",
+          "data_type": "vector"
+        },
+        {
+          "name": "Softness",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "LightIndex",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Color",
+          "direction": "output",
+          "data_type": "color"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.3/eevee/",
+        "https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/source/blender/nodes/shader/nodes/node_shader_shadow_raycast.cc"
+      ],
+      "notes": "The EEVEE notes describe a shadow mask. The declare output read for this entry is a color socket named Color."
+    },
+    {
+      "id": "GeometryNodeGetBoneNames",
+      "name": "Get Bone Names",
+      "category": "geometry",
+      "status": "experimental",
+      "coverage": "declare",
+      "expected": [
+        5,
+        4
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Names",
+          "direction": "output",
+          "data_type": "string",
+          "structure": "list"
+        },
+        {
+          "name": "Armature",
+          "direction": "input",
+          "data_type": "object"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.4/geometry_nodes/",
+        "https://projects.blender.org/blender/blender/commit/45528f6905",
+        "https://projects.blender.org/blender/blender/src/branch/main/source/blender/nodes/geometry/nodes/node_geo_get_bone_names.cc"
+      ],
+      "notes": "Commit 45528f6905 landed on main on 2026-12-03. The 5.4 geometry notes list it. The 5.4 release notes say 5.4 is alpha, developed on main, until 2027-02-03. The node is not in blender-v5.3-release. The committed declare has Names and Armature, and no Parent Names output."
+    },
+    {
+      "id": "GeometryNodeDelaunayTriangulation",
+      "name": "Delaunay Triangulation",
+      "category": "geometry",
+      "status": "experimental",
+      "coverage": "declare",
+      "expected": [
+        5,
+        4
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Geometry",
+          "direction": "input",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Group ID",
+          "direction": "input",
+          "data_type": "int"
+        },
+        {
+          "name": "Mode",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Type",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Fill Rule",
+          "direction": "input",
+          "data_type": "menu"
+        },
+        {
+          "name": "Mesh",
+          "direction": "output",
+          "data_type": "geometry"
+        },
+        {
+          "name": "Intersection Points",
+          "direction": "output",
+          "data_type": "bool",
+          "structure": "field"
+        }
+      ],
+      "menus": [
+        {
+          "socket": "Mode",
+          "token": "FULL",
+          "label": "Full"
+        },
+        {
+          "socket": "Mode",
+          "token": "INSIDE",
+          "label": "Inside"
+        },
+        {
+          "socket": "Mode",
+          "token": "INSIDE_WITH_HOLES",
+          "label": "Inside With Holes"
+        },
+        {
+          "socket": "Type",
+          "token": "TRIANGLES",
+          "label": "Triangles"
+        },
+        {
+          "socket": "Type",
+          "token": "NGONS",
+          "label": "N-gons"
+        },
+        {
+          "socket": "Fill Rule",
+          "token": "EVEN_ODD",
+          "label": "Even-Odd"
+        },
+        {
+          "socket": "Fill Rule",
+          "token": "NON_ZERO",
+          "label": "Non-Zero"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.4/geometry_nodes/",
+        "https://developer.blender.org/docs/release_notes/5.4/",
+        "https://projects.blender.org/blender/blender/src/branch/main/source/blender/nodes/geometry/nodes/node_geo_delaunay_triangulation.cc"
+      ],
+      "notes": "Named in the 5.4 geometry notes. 5.4 is alpha. Intersection Points is a boolean field output in that file."
+    },
+    {
+      "id": "GeometryNodeGreasePencilMaterialInfo",
+      "name": "Grease Pencil Material Info",
+      "category": "geometry",
+      "status": "experimental",
+      "coverage": "declare",
+      "expected": [
+        5,
+        4
+      ],
+      "trees": [
+        "geometry"
+      ],
+      "sockets": [
+        {
+          "name": "Stroke Base Color",
+          "direction": "output",
+          "data_type": "color"
+        },
+        {
+          "name": "Stroke Holdout",
+          "direction": "output",
+          "data_type": "bool"
+        },
+        {
+          "name": "Stroke Self Overlap",
+          "direction": "output",
+          "data_type": "bool"
+        },
+        {
+          "name": "Fill Base Color",
+          "direction": "output",
+          "data_type": "color"
+        },
+        {
+          "name": "Fill Holdout",
+          "direction": "output",
+          "data_type": "bool"
+        },
+        {
+          "name": "Material",
+          "direction": "input",
+          "data_type": "material"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.4/",
+        "https://projects.blender.org/blender/blender/src/branch/main/source/blender/nodes/geometry/nodes/node_geo_grease_pencil_material_info.cc"
+      ],
+      "notes": "The file is on main. The 5.4 geometry notes page does not name this node. It is marked expected in 5.4 because that is the version under development on main."
+    },
+    {
+      "id": "ShaderNodeBsdfOpenPBR",
+      "name": "OpenPBR BSDF",
+      "category": "shader",
+      "status": "experimental",
+      "coverage": "declare",
+      "expected": [
+        5,
+        4
+      ],
+      "trees": [
+        "shader"
+      ],
+      "sockets": [
+        {
+          "name": "Weight",
+          "direction": "input",
+          "data_type": "float",
+          "availability": "gpu_internal"
+        },
+        {
+          "name": "Base Weight",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Base Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Base Metalness",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Base Diffuse Roughness",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Specular Weight",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Specular Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Specular Roughness",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Specular Roughness Anisotropy",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Specular IOR",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Transmission Weight",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Transmission Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Transmission Depth",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Transmission Scatter",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Transmission Scatter Anisotropy",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Transmission Dispersion Scale",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Transmission Dispersion Abbe Number",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Subsurface Weight",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Subsurface Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Subsurface Radius",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Subsurface Radius Scale",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Subsurface Scatter Anisotropy",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Coat Weight",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Coat Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Coat Roughness",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Coat Roughness Anisotropy",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Coat IOR",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Coat Darkening",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Fuzz Weight",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Fuzz Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Fuzz Roughness",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Emission Luminance",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Emission Color",
+          "direction": "input",
+          "data_type": "color"
+        },
+        {
+          "name": "Thin Film Weight",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Thin Film Thickness",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Thin Film IOR",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Geometry Opacity",
+          "direction": "input",
+          "data_type": "float"
+        },
+        {
+          "name": "Geometry Thin Walled",
+          "direction": "input",
+          "data_type": "bool"
+        },
+        {
+          "name": "Geometry Normal",
+          "direction": "input",
+          "data_type": "vector"
+        },
+        {
+          "name": "Geometry Tangent",
+          "direction": "input",
+          "data_type": "vector"
+        },
+        {
+          "name": "Geometry Coat Normal",
+          "direction": "input",
+          "data_type": "vector"
+        },
+        {
+          "name": "Geometry Coat Tangent",
+          "direction": "input",
+          "data_type": "vector"
+        },
+        {
+          "name": "BSDF",
+          "direction": "output",
+          "data_type": "shader"
+        }
+      ],
+      "sources": [
+        "https://developer.blender.org/docs/release_notes/5.4/",
+        "https://projects.blender.org/blender/blender/src/branch/main/source/blender/nodes/shader/nodes/node_shader_bsdf_open_pbr.cc",
+        "https://projects.blender.org/blender/blender/src/branch/main/scripts/startup/bl_ui/node_add_menu_shader.py"
+      ],
+      "notes": "On main, not in the 5.3 shader menu. The 5.4 cycles notes page does not list it. Expected in 5.4 because 5.4 is developed on main. Weight is declared available only for GPU-internal trees. Socket labels match the OpenPBR Surface ports in that file, plus Weight."
+    }
+  ]
+}

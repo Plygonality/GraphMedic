@@ -21,7 +21,7 @@ graphmedic doctor
 The valid scatter was exported from Blender 4.5.14 LTS (hash `62c1db4208e8`). Lint exits 0:
 
 ```text
-GraphMedic 0.1.0
+GraphMedic 0.2.0
 
 examples/geometry_nodes/valid_scatter.json  linted  blender 4.5.14
   No findings.
@@ -67,7 +67,7 @@ Every rule also returns a coverage status: `PASS`, `FAIL`, `NOT_APPLICABLE`, or 
 pip install -e ".[dev]"
 ```
 
-Optional, pinned to the 0.1.0 tag:
+Current package version: 0.2.0. The previous tagged release is still 0.1.0:
 
 ```bash
 pip install "graphmedic @ git+https://github.com/Plygonality/GraphMedic.git@v0.1.0"
@@ -138,10 +138,10 @@ A suppression needs `rule_id`, `path`, and a non-empty `reason`. `graph` is opti
 
 ## Formats GraphMedic will read
 
-| `format` | v0.1 |
+| `format` | v0.2 |
 | --- | --- |
-| `blender.geometry_nodes.capture` version 1 | Read. Direct bpy dump. Catalog checks apply only for Blender 4.5.14. |
-| `nodebridge.graph` version 1 | Read. Links live under `edges`. An omitted `valid` flag means true, matching NodeBridge 0.3.0. Catalog checks stay `NOT_EVALUATED` unless the source version is 4.5.14. |
+| `blender.geometry_nodes.capture` version 1 | Read. Direct bpy dump. Catalog checks apply only for Blender 4.5.14. Node ids from 5.3, and experimental ids expected in 5.4, are recognised. |
+| `nodebridge.graph` version 1 | Read. Links live under `edges`. An omitted `valid` flag means true, matching NodeBridge 0.3.0. Catalog checks stay `NOT_EVALUATED` unless the source version is 4.5.14. Shader trees are read, so `ShaderNodeBsdfOpenPBR` is in the registry. |
 | `gn-as-code`, `hda-as-code`, `pcg-as-code`, `shader-as-code`, `nodebridge.semantic` | Recognised and refused (exit 3). Their schemas were not available to verify. |
 
 Unknown JSON is also exit 3. It is not reported as a healthy graph.

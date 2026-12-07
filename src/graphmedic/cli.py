@@ -12,6 +12,7 @@ from graphmedic import __version__
 from graphmedic.config import load_config
 from graphmedic.errors import ConfigError, GraphMedicError, InputError
 from graphmedic.lint import lint_targets
+from graphmedic.registry import load_registry
 from graphmedic.reporting import render_html, render_json, render_sarif, render_text
 from graphmedic.rules import RULES
 
@@ -164,7 +165,11 @@ def _doctor() -> None:
     blender = os.environ.get("GRAPHMEDIC_BLENDER") or shutil.which("blender")
     print(f"graphmedic {__version__}")
     print(f"python {sys.version.split()[0]}")
+    registry = load_registry()
+    released = sum(1 for item in registry.nodes if item.status == "released")
+    experimental = sum(1 for item in registry.nodes if item.status == "experimental")
     print("catalog blender 4.5.14")
+    print(f"node registry blender {released} released, {experimental} experimental")
     print("adapters blender.geometry_nodes.capture, nodebridge.graph")
     print("unsupported gn-as-code, hda-as-code, pcg-as-code, shader-as-code")
     print(f"blender {'found ' + blender if blender else 'not found'}")

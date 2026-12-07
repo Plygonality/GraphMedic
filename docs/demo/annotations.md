@@ -83,7 +83,7 @@ Exit code 0 on `--fail-on error`. Exit code 1 if you pass `--fail-on warning`.
 
 ## Coverage, definite checks versus suggestions
 
-Counts are for one file each, GraphMedic 0.1.0, 21 rules.
+Counts are for one file each, GraphMedic 0.2.0, 21 rules.
 
 | File | Proven failures | Heuristic suggestions | Pass | Not applicable | Not evaluated |
 | --- | --- | --- | --- | --- | --- |

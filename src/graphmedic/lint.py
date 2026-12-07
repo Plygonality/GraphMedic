@@ -14,6 +14,7 @@ from graphmedic.config import Config
 from graphmedic.errors import InputError, UnsupportedFormatError
 from graphmedic.model import Diagnostic
 from graphmedic.parse import load_path
+from graphmedic.registry import recognise
 from graphmedic.reporting import coverage_counts
 from graphmedic.rules import Context as RuleContext
 from graphmedic.rules import Evaluation, evaluate_all
@@ -133,6 +134,7 @@ def lint_file(path: Path, config: Config) -> dict[str, Any]:
         "error": None,
         "findings": [item.to_dict() for item in kept],
         "suppressed": suppressed,
+        "recognition": _recognition(document),
         "coverage": {
             "counts": coverage_counts(adjusted),
             "suppressed": suppressed_count,
@@ -172,6 +174,16 @@ def exit_code(report: dict[str, Any], fail_on: str) -> int:
     if report["totals"]["unsupported"]:
         return 3
     return 0
+
+
+def _recognition(document) -> dict[str, Any]:
+    nodes = []
+    for tree in document.trees:
+        for node in tree.nodes:
+            sockets = [("input", socket.identifier) for socket in node.inputs]
+            sockets.extend(("output", socket.identifier) for socket in node.outputs)
+            nodes.append((node.id, node.type, sockets))
+    return recognise(document.host, document.version_tuple, nodes)
 
 
 def display_path(path: Path) -> str:

@@ -8,6 +8,14 @@ Socket identifiers, enum values, and emptiness predicates come from Blender 4.5.
 
 The current Blender API pages also mention later sockets such as `realize_to_point_domain`. Those names are not in the 4.5.14 probe and are not used.
 
+## Node registry
+
+`src/graphmedic/data/node-registry.json` records Blender node ids from 5.3 and from `main`. It does not extend the 4.5.14 behavioral catalog. A node id that is not in the file is not reported. The file is not a complete list of every Geometry Nodes type.
+
+Bone Info `Parent Name` is on `main` and is not registered. It was not in the 5.3 release. Get Bone Names is registered as experimental for 5.4, from commit `45528f6905`, with outputs `Names` and input `Armature` only.
+
+`pcg-as-code` and a NodeBridge file whose application is not Blender are still refused. Unreal PCG nodes, including the 5.9 preview Concave Hull name, are not registered. MaterialX and Houdini OpenPBR writer types are not registered. The Blender shader node `ShaderNodeBsdfOpenPBR` is.
+
 ## What is not a definite error
 
 - Custom attribute domains. The 4.5 manual documents automatic interpolation. `GM-DOMAIN-002` warns only when the stored name is exactly `position` and the domain is not `POINT`.
